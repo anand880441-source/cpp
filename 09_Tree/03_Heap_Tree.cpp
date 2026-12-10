@@ -26,7 +26,7 @@ void insertMaxCBT(vector<int> &max, int data)
     }
 }
 
-void insertMinCBT(vector<int>& min, int data){
+void insertMinCBT(vector<int> &min, int data){
     min.push_back(data);
 
     int currentIndex = min.size() - 1;
@@ -42,6 +42,36 @@ void insertMinCBT(vector<int>& min, int data){
         }else{
             break;
         }
+    }
+}
+
+void deleteInMaxCBT(vector<int> &max){
+    max[0] = max[max.size() - 1];
+    max.pop_back();
+    
+    int currentIndex = 0;
+    
+    while(currentIndex < max.size() ){
+        int largest = currentIndex;
+        
+        int leftChild = 2 * currentIndex + 1;
+        int rightChild = 2 * currentIndex + 2;
+
+        if(leftChild < max.size() && max[largest] < max[leftChild]){
+            largest = leftChild;
+        }
+        
+        if(rightChild < max.size() && max[largest] < max[rightChild]){
+            largest = rightChild;
+        }
+        
+        swap(max[currentIndex], max[largest]);
+        
+        if(currentIndex == largest){
+            break;
+        }
+
+        currentIndex == largest;
     }
 }
 
@@ -78,6 +108,11 @@ int main()
 
     cout << "Min CBT: ";
     display(min);
+    cout << endl;
+
+    cout << "Delete Root in MAX CBT: ";
+    deleteInMaxCBT(max);
+    display(max);
     cout << endl;
 
     return 0;
